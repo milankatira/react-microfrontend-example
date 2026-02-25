@@ -1,0 +1,30 @@
+{
+  "name": "react-microfrontend-example",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:shell": "npm run dev --workspace @mfe/shell",
+    "dev:products": "npm run dev:remote --workspace @mfe/products",
+    "dev:cart": "npm run dev:remote --workspace @mfe/cart",
+    "dev:shell:wait": "wait-on http://127.0.0.1:5174/assets/remoteEntry.js http://127.0.0.1:5175/assets/remoteEntry.js && npm run dev:shell",
+    "dev:all": "concurrently -k -n products,cart,shell -c cyan,green,yellow \"npm run dev:products\" \"npm run dev:cart\" \"npm run dev:shell:wait\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "preview:shell": "npm run preview --workspace @mfe/shell"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-federation": "^1.3.6",
+    "@types/node": "^24.3.0",
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.0.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.5",
+    "wait-on": "^8.0.1"
+  }
+}

@@ -1,0 +1,76 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f7fafc;
+  color: #12202f;
+}
+
+.standalone {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.mini-cart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mini-cart li {
+  border: 1px solid #d4dfec;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.65rem;
+  margin-bottom: 0.65rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mini-cart li div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mini-cart li span {
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.mini-cart button {
+  border: 1px solid #b7c6da;
+  background: #f8fbff;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+}
+
+.mini-cart footer {
+  border-top: 1px solid #d4dfec;
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.mini-cart footer p {
+  margin: 0 0 0.6rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mini-cart footer button {
+  width: 100%;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem;
+}
+
+.mini-cart footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
